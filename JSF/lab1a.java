@@ -32,9 +32,8 @@ public class prg1a extends HttpServlet {
 		response.setContentType("text/html");
 		PrintWriter out = response.getWriter();
 		
-		out.println("<html><body>");
-		out.println("<h2>Submit username and password: </h2>");
-		out.println("<form method='POST' action='prg1a'>");
+		out.println("<html><body><h2>Enter username and password:</h2>");
+		out.println("<form action='prg1a' method='post'>");
 		out.println("Username: <input type='text' name='username'>");
 		out.println("Password: <input type='password' name='password'>");
 		out.println("<input type='submit' value='Submit'>");
@@ -54,11 +53,9 @@ public class prg1a extends HttpServlet {
 		String username=request.getParameter("username");
 		String password=request.getParameter("password");
 		
-		out.println("<html><body>");
-		out.println("<h2>Submitted Data: </h2>");
-		out.println("Username: "+username);
-		out.println("<br>");
-		out.println("Password: "+password);
+		out.println("<html><body><h2>Username and Password:</h2>");
+		out.println("Username: "+username+" <br>");
+		out.println("Password: "+password+" <br>");
 		out.println("</body></html>");
 	}
 
