@@ -37,8 +37,8 @@
 			<td><%= student.getEmail() %></td>
 			<td><%= student.getAge() %></td>
 			<td>
-				<a href="update-students.jsp?RollNo=<%= student.getRollNo() %>">Update</a>
-				<a href="delete-students.jsp?RollNo=<%= student.getRollNo() %>">Delete</a>
+				<a href="update-students.jsp?rollNo=<%= student.getRollNo() %>">Update</a>
+				<a href="delete-students.jsp?rollNo=<%= student.getRollNo() %>">Delete</a>
 			</td>
 		</tr>
 		<% } %>
