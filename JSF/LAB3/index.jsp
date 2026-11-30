@@ -3,13 +3,11 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Student Management</title>
+<title>HomePage</title>
 </head>
 <body>
-	<h1>Student Management</h1>
-	<a href="list-students.jsp">View Students</a><br>
+	<h2>Student Management</h2>
 	<a href="add-students.jsp">Add Students</a><br>
-	<a href="delete-students.jsp">Delete Students</a><br>
-	<a href="update-students.jsp">Update Students</a><br>
+	<a href="list-students.jsp">View Students</a>
 </body>
 </html>
