@@ -1,21 +1,21 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.sql.*" %>
 <%@ page import="com.student.model.Student" %>
 <%@ page import="com.student.dao.StudentDAO" %>
-<%@ page import="java.sql.SQLException" %>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Add Student</title>
+<title>Add Students</title>
 </head>
 <body>
-	<h1>Add Student</h1>
-	<form method="POST" action="add-students.jsp">
-		Roll No: <input type="text" name="rollNo"><br>
+	<h2>Add Students</h2>
+	<form action="add-students.jsp" method="POST">
+		RollNo: <input type="text" name="rollNo"><br>
 		Name: <input type="text" name="name"><br>
 		Email: <input type="text" name="email"><br>
-		Age: <input type="number" name="age"><br>
-		<input type="submit" value="Add Student">
+		Age: <input type="text" name="age"><br>
+		<input type="submit" value="Submit">
 	</form>
 	
 	<%
@@ -25,19 +25,20 @@
 			String email=request.getParameter("email");
 			int age=Integer.parseInt(request.getParameter("age"));
 			
-			Student student = new Student(rollNo, name, email, age);
+			Student student = new Student(rollNo,name,email,age);
 			StudentDAO dao = new StudentDAO();
 			
-			try {
-			    dao.addStudent(student);
-			    out.println("<p>Student Added Successfully</p>");
-			} catch (SQLException e) {
-			    e.printStackTrace();
-			    out.println("<p>Error adding student: "
-			        + e.getMessage() + "</p>");
-			}	
+			try{
+				dao.addStudent(student);
+				out.println("<p>Student added succesfully.</p>");
+			}catch(SQLException e){
+				e.printStackTrace();
+				out.println(e.getMessage());
+			}
+			
 		}
 	%>
-	<a href="index.jsp">Back to Home</a>
+	
+	<a href="index.jsp">Back to home</a>
 </body>
 </html>
