@@ -1,13 +1,15 @@
 package com.student.model;
 
 public class Student {
+	
 	private int rollNo;
 	private String name;
 	private String email;
 	private int age;
 	
 	public Student() {
-		
+		super();
+		// TODO Auto-generated constructor stub
 	}
 
 	public Student(int rollNo, String name, String email, int age) {
@@ -50,5 +52,3 @@ public class Student {
 		this.age = age;
 	}
 }
-
-
