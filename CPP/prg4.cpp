@@ -1,44 +1,44 @@
-//Given that an EMPLOYEE class contains following members. Data members: Eno, Ename and salary Member functions: to read the data, to print data members. Write a C++ program to read the data of N employees and display details of each employee.(use Array of objects concept). 
-
 #include<iostream>
 using namespace std;
-class Employee {
-	int empNo;
-	char empName[20];
-	float empSalary;
+class Employee{
+	char name[20];
+	int id;
+	int salary;
 public:
 	void read(){
 		cout<<"Enter employee name: ";
-		cin>>empName;
-		cout<<"Enter employee number: ";
-		cin>>empNo;
+		cin>>name;
+		cout<<"Enter employee id: ";
+		cin>>id;
 		cout<<"Enter employee salary: ";
-		cin>>empSalary;
+		cin>>salary;
 	}
 	
-	void print(){
-		cout<<"Employee Name: "<<empName<<endl;
-		cout<<"Employee number: "<<empNo<<endl;
-		cout<<"Employee salary: "<<empSalary<<endl;
+	void display(){
+		cout<<"Employee name: "<<name<<endl;
+		cout<<"Employee id: "<<id<<endl;
+		cout<<"Employee salary: "<<salary<<endl;
 	}
 };
 
 int main(){
-	Employee e[10];
 	int n;
+	Employee e[10];
+	 
 	cout<<"Enter the number of employees: ";
 	cin>>n;
-	cout<<"Enter employee Details: "<<endl;
 	for(int i=0;i<n;i++){
 		cout<<"Enter employee "<<i+1<<" details: "<<endl;
 		e[i].read();
 		cout<<endl;
 	}
 	
-	cout<<"Employee Details: "<<endl;
+	cout<<endl;
+	
 	for(int i=0;i<n;i++){
-		cout<<"Details of employee "<<i+1<<": "<<endl;
-		e[i].print();
+		cout<<"Employee "<<i+1<<" details: "<<endl;
+		e[i].display();
 		cout<<endl;
 	}
-}
+	return 0;
+}	
