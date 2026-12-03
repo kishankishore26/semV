@@ -1,4 +1,3 @@
-//write a C++ program to demonstrate the working of dynamic constructors using a class STRNG with string as data member inside the class, include appropriate member functions to display the object data and a member function to concatenate two strings. 
 #include<iostream>
 #include<string.h>
 using namespace std;
@@ -7,13 +6,13 @@ class String{
 	char *name;
 public:
 	String(){}
-	String(char s[]){
+	String(const char s[]){
 		length=strlen(s);
 		name=new char[length+1];
-		name=strcpy(name,s);
+		strcpy(name,s);
 	}
 	
-	void join(String A, String B){
+	void join(String A,String B){
 		length=A.length+B.length;
 		name=new char[length+1];
 		name=strcpy(name,A.name);
@@ -26,15 +25,19 @@ public:
 };
 
 int main(){
-	String s1("wel");
+	String s1("Wel");
 	String s2("come");
 	
-	cout<<"String 1: ";
+	cout<<"String 1: "<<endl;
 	s1.display();
-	cout<<"String 2: ";
+	
+	cout<<"String 2: "<<endl;
 	s2.display();
+	
 	String s3;
 	s3.join(s1,s2);
 	cout<<"String 3: ";
 	s3.display();
+	
+	return 0;
 }
