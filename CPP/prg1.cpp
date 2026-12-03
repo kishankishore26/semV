@@ -1,54 +1,47 @@
-//Write C++ program to design a class called Bank Account. Include following data members like name of the depositor, account number and balance. Use following member functions a) to initialize values b) deposit an amount c) to withdraw an amount d) to display name and balance. 
-
 #include<iostream>
 using namespace std;
-class bankAccount {
-	int accNo;
+class bankAccount{
 	char name[20];
+	int accNo;
 	int balance;
 public:
 	void read(){
+		cout<<"Enter name: ";
+		cin>>name;
 		cout<<"Enter account number: ";
 		cin>>accNo;
-		cout<<"Enter customer name: ";
-		cin>>name;
-		cout<<"Enter the balance: ";
+		cout<<"Enter balance amount: ";
 		cin>>balance;
 	}
 	
-	void print(){
-		cout<<"Name: "<<name<<endl;
-		cout<<"Account number: "<<accNo<<endl;
-		cout<<"Available balance: "<<balance<<endl;
+	void deposit(){
+		int amount;
+		cout<<"Enter the amount tp be deposited: ";
+		cin>>amount;
+		balance = balance+amount;
 	}
 	
 	void withdraw(){
-		int amount=0;
-		cout<<"Enter the amount to withdraw: ";
+		int amount;
+		cout<<"Enter the amount to be withdrawed: ";
 		cin>>amount;
 		if(amount > balance){
-			cout<<"Insufficient Balance!"<<endl;
+			cout<<"Withdraw amount cannot be greater than the balance amount!"<<endl;
 		}else{
-			balance=balance-amount;
-			cout<<"Amount withdrawn successfully. Remaining balance is: "<<balance<<endl;
+			balance = balance-amount;
 		}
 	}
 	
-	void deposit(){
-		int amount=0;
-		cout<<"Enter the amount to deposit: ";
-		cin>>amount;
-		balance=balance+amount;
-		cout<<"Amount deposited succesfully. Available balance is: "<<balance<<endl;
+	void display(){
+		cout<<"Account balance is: "<<balance<<endl;
 	}
 };
 
 int main(){
 	bankAccount b;
 	b.read();
-	b.print();
 	b.deposit();
 	b.withdraw();
+	b.display();
 	return 0;
 }
-	
