@@ -1,6 +1,6 @@
-//Write a C++ program for the diagram using Hierarchical inheritance. Use your own data members and member functions to display student details. 
 #include<iostream>
 using namespace std;
+
 class Student{
 protected:
 	char name[20];
@@ -8,65 +8,67 @@ protected:
 	int usn;
 public:
 	void getStudent(){
-		cout<<"Enter name: ";
+		cout<<"Enter student name: ";
 		cin>>name;
-		cout<<"Enter age: ";
+		cout<<"Enter student age: ";
 		cin>>age;
-		cout<<"Enter USN: ";
+		cout<<"Enter student usn: ";
 		cin>>usn;
 	}
 };
 
-class medical:public Student{
+class Medical:public Student{
 	int year;
-public:
+public: 
 	void getMedical(){
-		cout<<"Enter year: ";
+		cout<<"Enter student year: ";
 		cin>>year;
 	}
 	
 	void display(){
-		cout<<"Medical student info: "<<endl;
-		cout<<"Name: "<<name<<endl;
-		cout<<"Age: "<<age<<endl;
-		cout<<"USN: "<<usn<<endl;
-		cout<<"Year: "<<year<<endl;
+		cout<<"Student name: "<<name<<endl;
+		cout<<"Student age: "<<age<<endl;
+		cout<<"Student usn: "<<usn<<endl;
+		cout<<"Student year: "<<year<<endl;
 	}
 };
 
-class engineering:public Student{
-	int sem;
+class Engineering:public Student{
 	char branch[20];
-public: 
+	int sem;
+public:
 	void getEngineering(){
-		cout<<"Enter semester: ";
-		cin>>sem;
-		cout<<"Enter branch: ";
+		cout<<"Enter student branch: ";
 		cin>>branch;
+		cout<<"Enter student sem: ";
+		cin>>sem;
 	}
 	
 	void display(){
-		cout<<"Engineering student info: "<<endl;
-		cout<<"Name: "<<name<<endl;
-		cout<<"Age: "<<age<<endl;
-		cout<<"USN: "<<age<<endl;
-		cout<<"Semester: "<<sem<<endl;
-		cout<<"Branch: "<<branch<<endl;
+		cout<<"Student name: "<<name<<endl;
+		cout<<"Student age: "<<age<<endl;
+		cout<<"Student usn: "<<usn<<endl;
+		cout<<"Student branch: "<<branch<<endl;
+		cout<<"Student sem: "<<sem<<endl;
 	}
 };
 
 int main(){
-	medical m;
-	cout<<"Enter medical student info: "<<endl;
+	Medical m;
+	cout<<"Medical student details: "<<endl;
 	m.getStudent();
 	m.getMedical();
+	cout<<endl;
 	m.display();
+	cout<<endl;
 	
-	engineering e;
-	cout<<"Enter engineering student info: "<<endl;
+	Engineering e;
+	cout<<"Engineering student details: "<<endl;
 	e.getStudent();
 	e.getEngineering();
+	cout<<endl;
 	e.display();
+	cout<<endl;
 	
 	return 0;
 }
